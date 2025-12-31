@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Meri Jaan 💓</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+        #intro {
+            font-size: 3rem;
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff; }
+            to { text-shadow: 0 0 30px #ff69b4, 0 0 40px #ff1493; }
+        }
+        .message-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 80%;
+            font-size: 1.8rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        button {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: #ff1493;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff69b4;
+            transform: scale(1.1);
+        }
+        .hidden { display: none; }
+        .heart { color: #ff1493; font-size: 2rem; }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        Happy New Year<br>Meri Jaan 💓❤️‍🩹
+        <br><br>
+        <button onclick="startSequence()">Continue ❤️</button>
+    </div>
+
+    <div id="messages" class="hidden"></div>
+
+    <script>
+        // Big confetti bomb on load
+        window.onload = function() {
+            confetti({
+                particleCount: 300,
+                spread: 120,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#fff', '#ffd700', '#ff4500']
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 200,
+                    angle: 60,
+                    spread: 80,
+                    origin: { x: 0, y: 0.8 }
+                });
+                confetti({
+                    particleCount: 200,
+                    angle: 120,
+                    spread: 80,
+                    origin: { x: 1, y: 0.8 }
+                });
+            }, 500);
+        };
+
+        const messages = [
+            "Meri pyari jaan, tu meri zindagi ka sabse khoobsurat hissa hai. Har pal tere saath jeena chahta hoon. <strong>Love</strong> you forever! 💕",
+            "Tere bina yeh duniya adhuri si lagti hai. Tu hi meri khushi, tu hi mera sukoon hai. I <strong>love</strong> you more than words can say! ❤️",
+            "Har subah tere naam se shuru hoti hai aur har raat tere khayalon mein khatam. Tu meri wajah-e-muskan hai. <strong>Love</strong> you meri jaan! 🌹",
+            "Tujhse milne ke baad samjha ki pyar kya hota hai. Tu meri duniya, mera sab kuch hai. Forever <strong>love</strong> you baby! 🥰",
+            "Tu meri zindagi ka woh sapna hai jo sach ho gaya. Har janam mein sirf tujhe hi <strong>love</strong> karunga! 💖"
+        ];
+
+        let current = 0;
+
+        function startSequence() {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('messages').classList.remove('hidden');
+            showMessage();
+        }
+
+        function showMessage() {
+            if (current < messages.length) {
+                document.getElementById('messages').innerHTML = `
+                    <div class="message-box">
+                        ${messages[current]}
+                        <br><br>
+                        <button onclick="nextMessage()">Continue ❤️</button>
+                    </div>
+                `;
+                // Small confetti on each message
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+                current++;
+            } else {
+                // Final emotional + sign off
+                document.getElementById('messages').innerHTML = `
+                    <div class="message-box">
+                        Meri jaan, yeh naya saal hum dono ke liye dher saari khushiyan laaye. Main hamesha tere saath hoon, har sukh-dukh mein. Tu meri zindagi ka sabse precious gift hai. I promise to love you more every day... 💍❤️<br><br>
+                        Happy New Year once again!<br><br>
+                        <strong>Your Akshat 🫣💓</strong>
+                        <br><br><span class="heart">❤️❤️❤️</span>
+                    </div>
+                `;
+                // Final big confetti
+                confetti({
+                    particleCount: 400,
+                    spread: 180,
+                    origin: { y: 0.5 }
+                });
+            }
+        }
+
+        function nextMessage() {
+            showMessage();
+        }
+    </script>
+
+</body>
+</html>
